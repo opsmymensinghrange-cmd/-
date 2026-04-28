@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "Member": {
+      "title": "Member",
+      "description": "A member of the cooperative",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the member" },
+        "mobileNumbers": { "type": "array", "items": { "type": "string" }, "description": "List of mobile numbers" },
+        "address": { "type": "string", "description": "Physical address" },
+        "status": { "type": "string", "enum": ["Active", "Inactive"], "description": "Current membership status" },
+        "memberId": { "type": "string", "description": "Unique identifier for the member" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the member joined" }
+      },
+      "required": ["name", "mobileNumbers", "status", "memberId", "createdAt"]
+    },
+    "Installment": {
+      "title": "Installment",
+      "description": "An installment payment record",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string", "description": "ID of the member making the payment" },
+        "amount": { "type": "number", "description": "Amount paid" },
+        "date": { "type": "string", "format": "date-time", "description": "Date of payment" },
+        "type": { "type": "string", "enum": ["Weekly", "Monthly"], "description": "Payment frequency" },
+        "collectedBy": { "type": "string", "description": "UID of the admin who collected the payment" },
+        "notes": { "type": "string", "description": "Optional notes" }
+      },
+      "required": ["memberId", "amount", "date", "type", "collectedBy"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Administrative user",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Admin email" },
+        "role": { "type": "string", "enum": ["Owner", "Staff"], "description": "Role level" }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "members": {
+      "schema": "Member",
+      "description": "Collection of members"
+    },
+    "installments": {
+      "schema": "Installment",
+      "description": "Collection of installment payments"
+    },
+    "admins": {
+      "schema": "Admin",
+      "description": "Collection of administrative users"
+    }
+  }
+}
